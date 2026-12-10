@@ -2,6 +2,20 @@
 
 Robust and stable diffs of pure JSON files.
 
+## Relationship to xlwings/jsondiff
+
+The diff format matches that of [jsondiff](https://github.com/xlwings/jsondiff) (v2.2.1),
+except that it is somewhat **reduced** in terms of functionality:
+- Only pure JSON is supported. Python sets are not supported.
+- Sources and targets are provided as `str` (or immutable `JsonValue`s). Conversion from Python objects to `str` is left to the user.
+- Only the `compact` format is supported.
+- The escape character for sentinels is hardcoded as `$`.
+
+All code, as well as the formal format specification (`FORMAT.md`),
+are implemented from scratch and are _not_ derived from files in [xlwings/jsondiff](https://github.com/xlwings/jsondiff).
+A (modified) copy of [xlwings/jsondiff](https://github.com/xlwings/jsondiff) v2.2.1 is stored under `jsondiff_legacy_reference/`,
+for testing and benchmarking purposes only.
+
 ## Goals
 
 The diff format and jsondiffr implementation aim at:
@@ -11,14 +25,6 @@ The diff format and jsondiffr implementation aim at:
 * A **compact** diff format.
 * Patch returning **immutable** results, so that nested patches are
   cheap (`patch(patch(source, diff0), diff1)`).
-
-The diff format matches that of
-[jsondiff](https://github.com/xlwings/jsondiff) (v2.2.1), except that
-it is somewhat **reduced** in terms of functionality:
-- Only pure JSON is supported. Python sets are not supported.
-- Sources and targets are provided as `str` (or immutable `JsonValue`s). Conversion from Python objects to `str` is left to the user.
-- Only the "compact" format is supported.
-- The escape character for sentinels is hardcoded as `$`.
 
 ## Format specification (FORMAT.md)
 
